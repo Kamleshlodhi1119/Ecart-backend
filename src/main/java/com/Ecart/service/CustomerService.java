@@ -1,5 +1,6 @@
 package com.Ecart.service;
 
+import com.Ecart.dto.CustomerResponse;
 import com.Ecart.dto.RegisterRequest;
 import com.Ecart.model.Customer;
 import com.Ecart.repository.CustomerRepository;
@@ -11,9 +12,6 @@ import org.springframework.web.server.ResponseStatusException;
 import static org.springframework.http.HttpStatus.NOT_FOUND;
 
 import java.util.List;
-
-import lombok.*;
-
 
 @Service
 public class CustomerService {
@@ -27,25 +25,27 @@ public class CustomerService {
 	 	this.passwordEncoder = passwordEncoder;
 	 }
 
-    public List<Customer> getAllCustomer()
+    public List<CustomerResponse> getAllCustomer()
     {
-    	return customerRepository.findAll();
+        return customerRepository.findAll().stream()
+                .map(CustomerResponse::from)
+                .toList();
     }
     
-	public RegisterRequest getCustomer(Long id) {
+	public CustomerResponse getCustomer(Long id) {
         Customer customer = customerRepository.findById(id)
                 .orElseThrow(() -> new ResponseStatusException(NOT_FOUND, "Customer not found"));
         
-        return toRegisterRequest(customer);
+        return CustomerResponse.from(customer);
     }
     
     @Transactional
-    public RegisterRequest updateCustomer(Long id, RegisterRequest request) {
+    public CustomerResponse updateCustomer(Long id, RegisterRequest request) {
         Customer customer = customerRepository.findById(id)
                 .orElseThrow(() -> new ResponseStatusException(NOT_FOUND, "Customer not found"));
         
         updateCustomerFields(customer, request);
-        return toRegisterRequest(customerRepository.save(customer));
+        return CustomerResponse.from(customerRepository.save(customer));
     }
     
     private void updateCustomerFields(Customer customer, RegisterRequest request) {
@@ -62,19 +62,4 @@ public class CustomerService {
         customer.setCountry(request.getCountry());
         customer.setZipCode(request.getZipCode());
     }
-    
-
-    private RegisterRequest toRegisterRequest(Customer customer) {
-        return RegisterRequest.builder()
-                .name(customer.getName())
-                .email(customer.getEmail())
-                .phoneNumber(customer.getPhoneNumber())
-                .address1(customer.getAddress1())
-                .address2(customer.getAddress2())
-                .city(customer.getCity())
-                .state(customer.getState())
-                .country(customer.getCountry())
-                .zipCode(customer.getZipCode())
-                .build();
-    }
-                          }
+}

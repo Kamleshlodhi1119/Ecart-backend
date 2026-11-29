@@ -1,5 +1,6 @@
 package com.Ecart.controller;
 
+import com.Ecart.dto.CustomerResponse;
 import com.Ecart.model.Customer;
 import com.Ecart.repository.CustomerRepository;
 import org.springframework.http.ResponseEntity;
@@ -20,8 +21,11 @@ public class AdminCustomerController {
 	 }
 
 	@GetMapping("/all")
-    public ResponseEntity<List<Customer>> getAllCustomers() {
-        return ResponseEntity.ok(customerRepository.findAll());
+    public ResponseEntity<List<CustomerResponse>> getAllCustomers() {
+        List<CustomerResponse> customers = customerRepository.findAll().stream()
+                .map(CustomerResponse::from)
+                .toList();
+        return ResponseEntity.ok(customers);
     }
 
     @PutMapping("/toggle-status/{id}")

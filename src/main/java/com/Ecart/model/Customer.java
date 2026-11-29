@@ -85,7 +85,7 @@ public class Customer implements UserDetails {
     
     @Override
     public boolean isEnabled() {
-        return true;
+        return Boolean.TRUE.equals(active);
     }
 
 	public Long getId() {
@@ -187,7 +187,7 @@ public class Customer implements UserDetails {
 	
 	
 	public boolean isActive() {
-	    return active;
+	    return Boolean.TRUE.equals(active);
 	}
 	
 	@Override

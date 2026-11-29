@@ -12,6 +12,11 @@ This backend is a full-featured, scalable e-commerce platform built using Spring
 - Implements role-based access control (USER, ADMIN).  
 - APIs for user registration, login, and token validation.
 
+#### Angular authentication and customer details
+- `POST /api/auth/login` accepts `{"email":"customer@example.com","password":"..."}` and returns `token`, `userId`, `email`, `name`, and the account `role` (`CUSTOMER` or `ADMIN`) for client-side role routing.
+- Send the returned token as `Authorization: Bearer <token>` when requesting the authenticated customer profile from `GET /api/auth/current-customer` or `GET /api/auth/customers/me`.
+- `GET /api/auth/customers/{id}`, `GET /api/auth/customers/getallUser`, and `GET /admin/customers/all` return customer detail objects with consistent camel-case profile fields, `id`, `role`, and `active`. Passwords are not included.
+
 ### 🛍️ 2. Product Management
 - Admin-only APIs to add, edit, or delete products.  
 - Public APIs for product listing, filtering by category, keyword, or price.  

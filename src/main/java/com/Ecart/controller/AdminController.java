@@ -12,7 +12,7 @@ import com.Ecart.service.AdminService;
 
 import jakarta.servlet.http.HttpSession;
 
-@CrossOrigin(origins = "http://localhost:4200", allowCredentials = "true")
+@CrossOrigin( origins = { "http://localhost:4200", "https://ecartbackend-putq.onrender.com" }, allowCredentials = "true" )
 @RestController
 @RequestMapping("/admin")
 public class AdminController {
